@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Véhicules disponibles</h1>
+<div class="row">
+    {% for vehicle in vehicles %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ vehicle.brand }} {{ vehicle.model }}</h5>
+                <p class="card-text">Année: {{ vehicle.year }}</p>
+                <p class="card-text">Kilométrage: {{ vehicle.mileage }} km</p>
+                <p class="card-text">Prix: {{ vehicle.price }} €</p>
+                <a href="{% url 'vehicle_detail' vehicle.pk %}" class="btn btn-primary">Voir détails</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <p>Aucun véhicule disponible pour le moment.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
